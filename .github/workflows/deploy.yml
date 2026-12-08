@@ -107,7 +107,7 @@ jobs:
             docker run --detach \
               --name bdinfoservices \
               --restart unless-stopped \
-              --publish 127.0.0.1:3000:3000 \
+              --publish 127.0.0.1:8090:8090 \
               "$IMAGE:$IMAGE_TAG"
             old_tags=$(docker image ls --format '{{.Tag}}' "$IMAGE")
             printf '%s\n' "$old_tags" | while IFS= read -r old_tag; do
