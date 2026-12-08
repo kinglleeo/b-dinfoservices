@@ -27,10 +27,10 @@ export function Hero() {
               </span>
             </div>
             <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] tracking-tight text-white">
-              Torne seu restaurante mais{" "}
+              Torne sua empresa mais{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-brand-500">eficiente</span>{" "}
               e{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-amber-300">produtivo</span>{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-amber-300">produtiva</span>{" "}
               de qualquer lugar do mundo.
             </h1>
             <p className="text-lg sm:text-xl text-zinc-300 max-w-2xl leading-relaxed">
