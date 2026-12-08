@@ -109,3 +109,17 @@ jobs:
               --restart unless-stopped \
               --publish 127.0.0.1:3000:3000 \
               "$IMAGE:$IMAGE_TAG"
+            old_tags=$(docker image ls --format '{{.Tag}}' "$IMAGE")
+            printf '%s\n' "$old_tags" | while IFS= read -r old_tag; do
+              case "$old_tag" in
+                sha-*) ;;
+                *) continue ;;
+              esac
+              [ "$old_tag" = "$IMAGE_TAG" ] && continue
+              old_ref="$IMAGE:$old_tag"
+              if [ -n "$(docker ps --all --quiet --filter "ancestor=$old_ref")" ]; then
+                echo "Keeping $old_ref because a container still uses it."
+              else
+                docker image rm "$old_ref"
+              fi
+            done
