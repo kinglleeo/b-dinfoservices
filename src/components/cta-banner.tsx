@@ -7,7 +7,7 @@ export function CtaBanner() {
   const { openQuoteModal } = useSite();
 
   return (
-    <section className="relative bg-zinc-900 text-white overflow-hidden">
+    <section id="contato" className="relative bg-zinc-900 text-white overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-900 to-brand-950/80" />
       <div className="absolute right-0 top-0 w-1/2 h-full bg-brand-500/10 skew-x-12 origin-top-right pointer-events-none" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 relative z-10">
@@ -26,7 +26,7 @@ export function CtaBanner() {
                 Leve a BeD para <span className="text-brand-500">seu negócio</span>
               </h2>
               <p className="text-zinc-300 mt-2 text-base sm:text-lg max-w-xl">
-                Fale com nossa equipe comercial e descubra o plano ideal para seu restaurante, bar ou casa noturna.
+                Fale com nossa equipe comercial e descubra o plano ideal para sua empresa.
               </p>
             </div>
           </div>

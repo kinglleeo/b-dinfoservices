@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Menu, Phone } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import { useSite } from "./site-context";
 
-const navLinks = [
-  { href: "#segmentos", label: "Restaurantes" },
-  { href: "#segmentos", label: "Boates" },
+const primaryNavLinks = [
+  { href: "#funcionalidades", label: "Sistema" },
+];
+
+const secondaryNavLinks = [
   { href: "#comandas", label: "Institucional" },
   { href: "#depoimentos", label: "Depoimentos" },
   { href: "#parceiros", label: "Parceiros" },
@@ -17,7 +19,9 @@ export function Header() {
   const { openQuoteModal } = useSite();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 glass-nav border-b border-white/10 transition-all duration-300">
@@ -37,21 +41,37 @@ export function Header() {
             </div>
           </a>
           <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-300">
-            {navLinks.map((link) => (
+            {primaryNavLinks.map((link) => (
+              <a key={link.label} href={link.href} className="hover:text-brand-400 transition-colors">
+                {link.label}
+              </a>
+            ))}
+            {secondaryNavLinks.map((link) => (
               <a key={link.label} href={link.href} className="hover:text-brand-400 transition-colors">
                 {link.label}
               </a>
             ))}
           </nav>
-          <button onClick={() => setMenuOpen((open) => !open)} aria-label="Abrir Menu" className="lg:hidden p-2.5 rounded-xl bg-white/10 text-white hover:bg-brand-500 transition-colors">
-            <Menu className="w-6 h-6" />
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuOpen}
+            className="lg:hidden p-2.5 rounded-xl bg-white/10 text-white hover:bg-brand-500 transition-colors"
+          >
+            {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
       {menuOpen && (
         <div className="lg:hidden bg-zinc-950 border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
           <div className="grid grid-cols-2 gap-2 pt-2">
-            {navLinks.map((link) => (
+            {primaryNavLinks.map((link) => (
+              <a key={link.label} href={link.href} onClick={closeMenu} className="px-3 py-2.5 rounded-xl text-zinc-200 hover:bg-white/5 font-medium text-sm">
+                {link.label}
+              </a>
+            ))}
+            {secondaryNavLinks.map((link) => (
               <a key={link.label} href={link.href} onClick={closeMenu} className="px-3 py-2.5 rounded-xl text-zinc-200 hover:bg-white/5 font-medium text-sm">
                 {link.label}
               </a>

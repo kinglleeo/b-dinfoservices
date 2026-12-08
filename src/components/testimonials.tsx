@@ -22,21 +22,33 @@ export function Testimonials() {
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {testimonials.map((item) => (
-            <figure key={item.name} className="bg-white p-7 rounded-3xl border border-zinc-200/80 shadow-sm">
-              <figcaption className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-full font-bold flex items-center justify-center text-sm ${ item.variant === "dark" ? "bg-zinc-900 text-white" : "bg-brand-100 text-brand-700" }`}>
-                  <img src={`/${item.img}.png`} alt={item.name} className="w-10 h-10 rounded-full"/>
-                </div>
-                <div>
-                  <p className="font-bold text-sm text-zinc-900">{item.name}</p>                  
-                  <div className="flex text-brand-500 gap-1 mb-4">
+            <figure key={item.name} className="overflow-hidden rounded-3xl border border-zinc-200/80 bg-white shadow-sm">
+              <div
+                role="img"
+                aria-label={`Foto do local relacionado ao depoimento de ${item.name}`}
+                className="h-40 bg-cover bg-center"
+                style={{
+                  backgroundImage: `linear-gradient(180deg, rgba(9, 9, 11, 0.02), rgba(9, 9, 11, 0.25)), url('/${item.locationImg}.png')`,
+                }}
+              />
+              <figcaption className="relative -mt-7 flex items-center gap-3 px-6">
+                <img
+                  src={`/${item.avatarImg}.png`}
+                  alt={`Foto de ${item.name}`}
+                  className="h-14 w-14 rounded-full border-4 border-white object-cover shadow-md"
+                />
+                <div className="min-w-0">
+                  <div className="flex gap-1 text-brand-500" aria-label="Nota: 5 de 5 estrelas">
                     {Array.from({ length: 5 }).map((_, index) => (
                       <Star key={index} className="w-4 h-4 fill-current" />
                     ))}
                   </div>
+                  <p className="font-bold text-sm text-zinc-900">{item.name}</p>
                 </div>
               </figcaption>
-              <blockquote className="text-zinc-600 text-sm leading-relaxed">&ldquo;{item.quote}&rdquo;</blockquote>              
+              <blockquote className="px-7 pb-7 pt-4 text-sm leading-relaxed text-zinc-600">
+                &ldquo;{item.quote}&rdquo;
+              </blockquote>
             </figure>
           ))}
         </div>

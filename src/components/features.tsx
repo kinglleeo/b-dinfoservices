@@ -38,11 +38,16 @@ export function Features() {
             })}
           </div>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div
+          role="region"
+          aria-label="Quadros de funcionalidades"
+          tabIndex={0}
+          className="feature-carousel flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500 lg:gap-8"
+        >
           {visible.map((feature) => {
             const Icon = feature.icon;
             return (
-              <article key={feature.title + feature.accent} className="bg-white rounded-3xl p-8 border border-zinc-200/90 shadow-sm hover:shadow-xl hover:border-brand-300 transition-all duration-300 flex flex-col justify-between group">
+              <article key={feature.title + feature.accent} className="w-full shrink-0 snap-start rounded-3xl border border-zinc-200/90 bg-white p-8 shadow-sm transition-all duration-300 hover:border-brand-300 hover:shadow-xl group sm:w-[calc(50%_-_0.75rem)] lg:w-[calc(33.333333%_-_1.333333rem)] flex flex-col justify-between">
                 <div>
                   <div className="w-14 h-14 rounded-2xl bg-brand-50 text-brand-500 flex items-center justify-center mb-6 group-hover:bg-brand-500 group-hover:text-white transition-colors">
                     <Icon className="w-8 h-8" />

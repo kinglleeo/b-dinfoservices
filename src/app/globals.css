@@ -42,6 +42,29 @@
   background: #ff6b00;
 }
 
+.feature-carousel {
+  scrollbar-color: #d4d4d8 transparent;
+  scrollbar-width: thin;
+}
+
+.feature-carousel::-webkit-scrollbar {
+  height: 5px;
+}
+
+.feature-carousel::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 9999px;
+}
+
+.feature-carousel::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 9999px;
+}
+
+.feature-carousel::-webkit-scrollbar-thumb:hover {
+  background: #ff6b00;
+}
+
 .glass-nav {
   background: rgba(9, 9, 11, 0.82);
   backdrop-filter: blur(16px);
