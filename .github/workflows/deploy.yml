@@ -75,6 +75,27 @@ jobs:
         run: |
           set -euo pipefail
 
+          if [[ -z "$SSH_HOST" ]]; then
+            echo "::error::SSH_HOST is empty. Check the repository secret."
+            exit 1
+          fi
+          if [[ -z "$SSH_USER" || "$SSH_USER" == *@* || "$SSH_USER" =~ [[:space:]] ]]; then
+            echo "::error::SSH_USER must contain only the server login name, without @host or spaces."
+            exit 1
+          fi
+          if [[ "$SSH_HOST" =~ [[:space:]] || "$SSH_HOST" == *"://"* || "$SSH_HOST" == *@* || "$SSH_HOST" == */* || "$SSH_HOST" == *:* ]]; then
+            echo "::error::SSH_HOST must contain only a public IPv4 address or DNS name; put the port in SSH_PORT."
+            exit 1
+          fi
+          if [[ "$SSH_HOST" =~ ^[0-9.]+$ ]] && ! python3 -c 'import ipaddress,sys; ipaddress.IPv4Address(sys.argv[1])' "$SSH_HOST" >/dev/null 2>&1; then
+            echo "::error::SSH_HOST is not a valid IPv4 address."
+            exit 1
+          fi
+          if ! getent ahosts "$SSH_HOST" >/dev/null 2>&1; then
+            echo "::error::SSH_HOST does not resolve from the GitHub runner. Check the repository secret value."
+            exit 1
+          fi
+
           mkdir -p "$HOME/.ssh"
           printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/deploy_key"
           printf '%s\n' "$SSH_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
